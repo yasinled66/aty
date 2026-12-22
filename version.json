@@ -1,0 +1,22 @@
+{
+ "web": "1.5",
+ "date": "2026-12-22",
+ "notes": "Telefon, bilgisayar ve web artık aynı sürüm numarasını taşır. Android 1.4.3 ayrı yayımlanmadı, içeriği bu sürümdedir. Güncellemeler internetten gelir; yayın adresi programda hazırdır.",
+ "android": {
+  "code": 10500,
+  "name": "1.5",
+  "apk": "indir/TicariYonetim-1.5.apk",
+  "sha256": "14cdfbfde7e41854f977988f4d4f134ed3373bccf09edc795484012742815ebd"
+ },
+ "files": {
+  "index.html": "7805a8219db9a40167b136f8126399a2aca020f394d4409b7cd2a46accca0a7f",
+  "sw.js": "92f9e31fa505eaa2a0f307d83223f242b63490d2643af3493d23c437b5a2c25f",
+  "manifest.webmanifest": "1c873efad62b31bcb4229d3bcf173ebd184468845865546d0a95e553a4c19df2",
+  "icons/icon-192.png": "bcd8ee89bed5620e02da6c6f125115621f7922ee136688791407394015da0e16",
+  "icons/icon-512.png": "d7e32f8206f24b58c5da72c46fcc5444a53774edf1e3d598e456b33dd4292384",
+  "icons/icon-maskable-512.png": "db5bb750f6ff7113cc9e36ce7e5ac8125416ae4c98988219f551d9511e369a46",
+  "lib/pdf.min.mjs": "44ec6f011027ee77791386b66c14876a5fc29e20bf0433c07c6726fff7212b72",
+  "lib/pdf.worker.min.mjs": "bd88805178a26c729db8c0107a5b630cb900ec070f4d8c7529a3e45530afd41d",
+  "lib/pdfjs-LICENSE.txt": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+ }
+}

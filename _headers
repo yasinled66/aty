@@ -1,0 +1,21 @@
+/version.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/*.mjs
+  Content-Type: text/javascript
+  Access-Control-Allow-Origin: *
+/lib/*
+  Access-Control-Allow-Origin: *
+/icons/*
+  Access-Control-Allow-Origin: *
+/manifest.webmanifest
+  Access-Control-Allow-Origin: *
+/indir/*
+  Content-Type: application/vnd.android.package-archive
+/*
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex
