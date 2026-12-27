@@ -1,16 +1,16 @@
 {
- "web": "1.5",
- "date": "2026-12-22",
- "notes": "Telefon, bilgisayar ve web artık aynı sürüm numarasını taşır. Android 1.4.3 ayrı yayımlanmadı, içeriği bu sürümdedir. Güncellemeler internetten gelir; yayın adresi programda hazırdır.",
+ "web": "2.2",
+ "date": "2026-12-27",
+ "notes": "Yeni ana ekran: grafikler, hızlı sorgu ve döviz kurları. Bilgisayarda renkli araç çubuğu ve F1–F12 tuşları. F5 artık yenilemez, Ctrl+R yeniler. Ayrıntılı cari rapor; ekstrede ürün satırları. Bilsoft ekstresinde \"Güncelle ve karşılaştır\".",
  "android": {
-  "code": 10500,
-  "name": "1.5",
-  "apk": "indir/TicariYonetim-1.5.apk",
-  "sha256": "14cdfbfde7e41854f977988f4d4f134ed3373bccf09edc795484012742815ebd"
+  "code": 20200,
+  "name": "2.2",
+  "apk": "indir/TicariYonetim-2.2.apk",
+  "sha256": "f187bca6d2bcb36a1c6e56119fbe134172199968d5e763817f35283a70ef245c"
  },
  "files": {
-  "index.html": "7805a8219db9a40167b136f8126399a2aca020f394d4409b7cd2a46accca0a7f",
-  "sw.js": "92f9e31fa505eaa2a0f307d83223f242b63490d2643af3493d23c437b5a2c25f",
+  "index.html": "af0fe2b27e6eb46e0465123f63932c553bdb7bf3d4c74bd3e994e89298d10c89",
+  "sw.js": "d87685ce4d859e98e5e588c0f5f696e7c10be21c3e133f2e3da5f1018c518309",
   "manifest.webmanifest": "1c873efad62b31bcb4229d3bcf173ebd184468845865546d0a95e553a4c19df2",
   "icons/icon-192.png": "bcd8ee89bed5620e02da6c6f125115621f7922ee136688791407394015da0e16",
   "icons/icon-512.png": "d7e32f8206f24b58c5da72c46fcc5444a53774edf1e3d598e456b33dd4292384",

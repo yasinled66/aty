@@ -1,6 +1,6 @@
 // Uygulama dosyalarını önbelleğe alır, internet yokken de açılır.
 // index.html değişince CACHE adını artırın (v2, v3...) ki cihazlar yeni sürümü alsın.
-const CACHE = 'aty-1.5';
+const CACHE = 'aty-2.2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './lib/pdf.min.mjs', './lib/pdf.worker.min.mjs'];
 
 self.addEventListener('install', e => {
