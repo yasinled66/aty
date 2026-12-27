@@ -137,6 +137,7 @@ body.locked #strip{display:none!important}
 .pdv{max-height:60vh;overflow:auto;background:var(--soft);border-radius:8px;padding:10px}.pdv img{display:block;width:100%;max-width:520px;margin:0 auto 10px;border:1px solid var(--line)}.pda{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:600px){.svb{grid-template-columns:1fr}.pda .p{flex:1 1 100%}}
 .fw{flex-wrap:wrap}.fw>div{flex:1 1 130px}#flr td>small,#gal td>small{display:block;color:var(--mu)}#flr td:first-child,#gal td:first-child{white-space:normal;min-width:120px;overflow-wrap:anywhere}.snr{border-top:1px solid var(--line);padding:10px 0}.snr textarea{font-family:ui-monospace,Consolas,monospace}
+.egw{overflow:auto;max-height:55vh;container-type:inline-size}.egb{border:0;background:none;padding:6px 0;text-align:left;color:var(--b);font-weight:600}.egb::before{content:'▸ '}.egb[aria-expanded=true]::before{content:'▾ '}.egr>td{padding:0 0 10px}.egd{position:sticky;left:0;width:100%;width:100cqw;padding:2px 10px 8px;background:var(--bg);border-radius:10px;text-align:left}.egd h4{margin:10px 0 2px;font-size:13px}.egl{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:13px;border-top:1px solid var(--line)}.egl span{min-width:0;overflow-wrap:anywhere}.egl i{font-style:normal;color:var(--mu)}.egl b{white-space:nowrap;font-variant-numeric:tabular-nums}.egt{font-weight:600}
 .ekl td{border-top:0!important;padding-top:0!important}.ekl span{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);padding:1px 0}.ekl span b{font-weight:500;font-variant-numeric:tabular-nums}
 :root{--v1:#1769a4;--v2:#b85410;--v3:#0b7a54;--v4:#6a4bc4}[data-theme=dark]{--v1:#3d94d6;--v2:#cf7a34;--v3:#2fa577;--v4:#8f73e0}
 #tbar{display:none}body.locked #tbar{display:none!important}
@@ -2132,8 +2133,31 @@ function egCmp(f,P){const c=calc(f),by={},T={},bad=[],usd=[];let ok=0;f.cari.for
   for(const x of P.cari){const k=dupKey(x.name),o=T[k]||(T[k]={name:x.name,v:0,usd:0});for(const r of x.rows){const v=r.b.v-r.a.v;if(r.cur=='TRY')o.v+=v;else o.usd+=v}}
   for(const k in T){const o=T[k],X=by[k]||[],v=X.reduce((a,x)=>a+(c.cari[x.id]||0),0),has=q=>X.some(x=>x.id==q);if(Math.abs(o.usd)>0.005)usd.push(o);
     if(Math.abs(v-o.v)<0.02)ok++;else bad.push({...o,bal:v,man:f.docs.filter(d=>d.src!='eks'&&has(d.cari)).length+(f.checks||[]).filter(q=>has(q.cari)).length,yok:!X.length})}
-  return{ok,bad:bad.sort((a,b)=>Math.abs(b.bal-b.v)-Math.abs(a.bal-a.v)),usd}}
-const egTbl=R=>R.bad.length?`<div class="tw" style="overflow:auto;max-height:40vh">${tbl(['Cari','Bilsoft','Program','Fark','Olası neden'],R.bad.map(b=>[esc(b.name),crS(b.v),crS(b.bal),money(b.bal-b.v,'TRY'),b.yok?'cari kartı yok':b.man?b.man+' kayıt programa elle girilmiş':'Bilsoft\'ta yeni ya da değişmiş hareket']))}</div>`:'';
+  return{f,P,ok,bad:bad.sort((a,b)=>Math.abs(b.bal-b.v)-Math.abs(a.bal-a.v)),usd}}
+// Tutmayan carinin farkını oluşturan hareketler. Yalnızca gösterir; eşleştirme egPlan ile aynı anahtarı (egK) kullanır. v: farka (program - Bilsoft) etkisi
+function egDet(R,b){const{f,P}=R,x=R.x||(R.x={c:calc(f),pl:ekPlan({...f,products:f.products.map(p=>({...p}))},P,{skipEx:false,accN:'__N',accK:'__K'})}),k=dupKey(b.name);
+  const ids=new Set([...f.cari,...x.pl.cari].filter(y=>dupKey(y.name)==k).map(y=>y.id)),rows=P.cari.filter(y=>dupKey(y.name)==k).flatMap(y=>y.rows),first=rows.map(r=>r.date).filter(Boolean).sort()[0]||'';
+  const ef=(d,v)=>DEB(d)?v:-v,sum=L=>L.reduce((a,d)=>a+d.v,0),it=(d,v)=>({date:d.date,ad:docLabel(d)+(d.cur&&d.cur!='TRY'?` · ${d.cur}, kur ${crQ(d.rate)}`:''),v});
+  let B=x.pl.docs.filter(d=>ids.has(d.cari)),O=x.c.docs.filter(d=>ids.has(d.cari)&&(DEB(d)||CRE(d))),once=null;
+  if(O.some(d=>d.src=='eks'&&d.date<first)){const dv=d=>d.lbl=='Devir bakiyesi',o=O.filter(d=>d.date<first).reduce((a,d)=>a+ef(d,d.gross||0),0),w=B.filter(dv).reduce((a,d)=>a+ef(d,egAmt(d)),0); // PDF önceki aktarımdan geç başlıyor: önceki dönem devirle toplu karşılaştırılır
+    O=O.filter(d=>d.date>=first);B=B.filter(d=>!dv(d));if(Math.abs(o-w)>0.005)once={date:first,ad:`${fmtD(first)} öncesi toplam: programda ${crS(o)}, Bilsoft devri ${crS(w)}`,v:o-w}}
+  const E=O.filter(d=>d.src=='eks'),M=O.filter(d=>d.src!='eks'),V=M.filter(d=>d.chk||d.bil),H=M.filter(d=>!d.chk&&!d.bil);
+  const es=(L,fn)=>{B=B.filter(d=>{const i=L.findIndex(y=>fn(y,d));if(i<0)return true;L.splice(i,1);return false})},ay=(y,d)=>egK(y)==egK(d);
+  es(E,(y,d)=>ay(y,d)&&y.note==d.note);es(E,ay);es(H,ay); // aynı gün aynı tutarda önce açıklaması da tutan
+  const yok=B.map(d=>it(d,-ef(d,egAmt(d)))),pr=L=>L.map(d=>it(d,ef(d,d.gross||0))),fazla=pr(E),elle=pr([...H,...V]),z={};
+  for(const L of[yok,fazla,elle])L.sort((a,b)=>a.date.localeCompare(b.date));
+  for(const r of rows)if(r.cur!='TRY'){const o=z[r.cur]||(z[r.cur]={cur:r.cur,n:0,v:0});o.n++;o.v+=r.b.v-r.a.v}
+  return{yok,fazla,elle,once,doviz:Object.values(z),bozuk:x.pl.check.bad.some(n=>dupKey(n)==k),kalan:b.bal-b.v-sum(yok)-sum(fazla)-sum(elle)-(once?once.v:0)}}
+const egFx=v=>(v>0.005?'+':'')+money(Math.abs(v)<0.005?0:v,'TRY');
+function egDetHTML(R,b){const D=egDet(R,b),sat=(d,s)=>`<div class="egl"><span>${d.date&&!s?`<i>${fmtD(d.date)}</i> `:''}${esc(d.ad)}</span><b>${egFx(d.v)}</b></div>`;
+  const gr=(t,L)=>L.length?`<h4>${t} (${L.length})</h4>${L.map(d=>sat(d)).join('')}`:'';
+  return`<p class="sub">Tutarlar farka etkisidir: + programı Bilsoft'tan yüksek, − düşük gösterir.</p>${D.bozuk?'<p class="r">Bu carinin PDF\'ten okunan hareketleri Bilsoft\'un kendi toplamını tutmuyor. Liste eksik olabilir.</p>':''}
+  ${gr('Bilsoft\'ta var, programda yok',D.yok)}${gr('Programda var, Bilsoft\'ta yok',D.fazla)}${gr('Programa elle girilmiş, Bilsoft\'ta yok',D.elle)}${D.once?'<h4>PDF\'ten önceki dönem</h4>'+sat(D.once,1):''}
+  <div class="egl egt"><span>Açıklanamayan kalan</span><b class="${Math.abs(D.kalan)<0.02?'g':'r'}">${egFx(D.kalan)}</b></div><div class="egl egt"><span>Toplam fark</span><b>${egFx(b.bal-b.v)}</b></div>
+  ${D.doviz.length?`<p class="o">PDF'teki döviz hareketleri bu hesaba katılmadı: ${D.doviz.map(o=>`${o.n} hareket, ${money(Math.abs(o.v),o.cur)}${o.v>0?' B':o.v<0?' A':''}`).join('; ')}</p>`:''}`}
+let egR=null;
+function egAc(i,el){const tr=el.closest('tr'),on=el.getAttribute('aria-expanded')=='true';el.setAttribute('aria-expanded',!on);if(on)tr.nextElementSibling.remove();else tr.insertAdjacentHTML('afterend',`<tr class="egr"><td colspan="5"><div class="egd">${egDetHTML(egR,egR.bad[i])}</div></td></tr>`)}
+const egTbl=R=>{egR=R;return R.bad.length?`<p class="sub">Farkı oluşturan hareketleri görmek için cari adına basın.</p><div class="tw egw">${tbl(['Cari','Bilsoft','Program','Fark','Olası neden'],R.bad.map((b,i)=>[`<button class="egb" aria-expanded="false" onclick="egAc(${i},this)">${esc(b.name)}</button>`,crS(b.v),crS(b.bal),money(b.bal-b.v,'TRY'),b.yok?'cari kartı yok':b.man?b.man+' kayıt programa elle girilmiş':'Bilsoft\'ta yeni ya da değişmiş hareket']))}</div>`:''};
 const egUsd=R=>R.usd.length?`<p class="o">Döviz hareketi olan cari: ${R.usd.map(o=>esc(o.name)+' ('+(+o.usd).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' döviz)').join(', ')}. Döviz tutarı TL bakiyesine katılmaz.</p>`:'';
 async function egFile(file){if(!file)return;const m=$('#ekm'),fi=S.cur;m.textContent='PDF okunuyor…';
   try{const P=parseEkstre(await ekPdfPages(file,(p,n)=>{m.textContent=`PDF okunuyor… sayfa ${p} / ${n}`}));if(!P.cari.length)return m.textContent='Bu PDF\'te cari ekstresi bulunamadı.';if(S.cur!=fi)return;egP={P,f:fi};egShow()}catch(e){console.error(e);m.textContent='PDF okunamadı: '+(e?.message||e)}}
