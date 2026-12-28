@@ -156,6 +156,16 @@ body.locked #strip{display:none!important}
 @media(max-width:600px){.bnr{flex-direction:column;align-items:stretch}.bnb{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}}
 @media print{#strip,#tbar,#gdt{display:none!important}.crp{break-before:page}.ekl span{color:#333}.doc tr{break-inside:avoid}}
 .ypg{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px}.ypb{display:grid;grid-template-columns:90px 1fr 120px;gap:8px;align-items:center;margin:3px 0}.ypb i{height:9px;border-radius:4px;background:var(--line);overflow:hidden}.ypb u{display:block;height:9px;border-radius:4px}.ypb b{text-align:right;font-variant-numeric:tabular-nums}.asa{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}@media(max-width:600px){.ypg{grid-template-columns:1fr;gap:2px}.ypb{grid-template-columns:78px 1fr 104px;gap:6px}}.fyl{margin-top:10px}.fyg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fyo{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:13px;color:var(--mu)}.fyo b{font-variant-numeric:tabular-nums}@media(max-width:600px){.fyg{grid-template-columns:1fr 1fr}}#gct th,#gct td{text-align:left}@media print{nav,#top,#side,#scrim,button{display:none!important}main{margin:0!important}body{background:#fff;color:#000;padding:0}.k,.panel{border-color:#ccc;box-shadow:none}body.pq main,body.pq dialog{display:none}body.pq #pq{display:block}.doc small{color:#444}.doc td,.doc th{border-color:#bbb}}
+#side .ymh{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:10px;border:0;border-radius:9px;background:none;box-shadow:none;color:var(--nvt);font:inherit;font-size:14.5px;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer}
+#side .ymh:hover{background:#ffffff14;color:#fff}#side .ymh.in,#side .ymh[aria-expanded=true]{color:#fff;font-weight:600}#side .ymh:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#side .ymh em{margin-left:auto;font-style:normal;font-size:10px;border-radius:6px;padding:1px 6px}#side .ymk{margin-left:auto;display:grid;opacity:.7;transition:transform .15s}#side .ymh em+.ymk{margin-left:0}#side .ymk .ic{width:14px;height:14px}#side .ymh[aria-expanded=true] .ymk{transform:rotate(90deg)}
+#side .yms{margin:2px 0 6px 19px;padding-left:7px;border-left:1px solid #ffffff2b}
+@media(min-width:960px){#side .ymh{font-size:13px;padding:8px 10px;gap:10px;border-radius:6px}#side .ymh .mi .ic{width:18px;height:18px}
+ body.mini #side .ymh{justify-content:center}body.mini #side .ymh span,body.mini #side .ymh em,body.mini #side .ymk{display:none}body.mini #side .yms{margin-left:0;padding-left:0;border-left:0;background:#ffffff12;border-radius:6px}}
+#side a.tek{font-weight:500}#side a.sb .mi{display:none}#side a.sb{opacity:.88}#side a.sb:hover,#side a.sb.on{opacity:1}
+@media(max-width:959px){#side .ymh,#side a.tek,#side a.sb{min-height:44px}}
+@media(min-width:960px){body.mini #side a.sb .mi{display:inline-grid}body.mini #side .ymh.in{background:#ffffff1c;box-shadow:inset 3px 0 var(--ln)}body.mini #side .sidefoot{display:none}}
+@media(prefers-reduced-motion:reduce){#side .ymk{transition:none}}
 </style></head><body>
 <aside id="side" aria-label="Ana menü"></aside><div id="scrim" onclick="sideT(0)"></div>
 <header id="top"></header><div id="strip"></div><div id="tbar" role="toolbar" aria-label="Hızlı işlemler"></div><div id="gdt" hidden></div>
@@ -1541,7 +1551,7 @@ function yearLock(y){const f=F();if(!confirm(`31.12.${y} ve öncesindeki tüm ka
 function yearUnlock(){const f=F();if(!confirm('Dönem kilidi kaldırılsın mı? Eski kayıtlar yeniden değiştirilebilir olur.'))return;delete f.lock;save();render();yearClose()}
 /* ---- Bilsoft cari ekstresi (PDF) çözümleyici ---- */
 // pages: [[{x,y,s}]] -> {cari:[...], usd, warn}
-function ekNum(s){s=String(s||'').trim();const tr=s.includes('…');s=s.replace(/[₺$…\s]/g,'');if(!s)return{v:0,tr,tol:0};if(/e[-+]?\d*$/i.test(s)||tr&&/,\d{6,}$/.test(s)&&Math.abs(parseFloat(s.replace(',','.')))<10&&/e/i.test(s))return{v:0,tr:false,tol:0};const dec=(s.split(',')[1]||'').length;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return{v:+s||0,tr,tol:tr?Math.pow(10,-dec)+1e-9:0}}
+function ekNum(s){s=String(s||'').trim();const tr=s.includes('…');s=s.replace(/[₺$€…\s]/g,'');if(!s)return{v:0,tr,tol:0};if(/e[-+]?\d*$/i.test(s)||tr&&/,\d{6,}$/.test(s)&&Math.abs(parseFloat(s.replace(',','.')))<10&&/e/i.test(s))return{v:0,tr:false,tol:0};const dec=(s.split(',')[1]||'').length;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return{v:+s||0,tr,tol:tr?Math.pow(10,-dec)+1e-9:0}}
 function ekRows(pages){const out=[];for(const items of pages){const rows={};for(const it of items){if(!String(it.s).trim())continue;const y=Math.round(it.y);(rows[y]||(rows[y]=[])).push({x:Math.round(it.x),s:String(it.s)})}
   for(const y of Object.keys(rows).map(Number).sort((a,b)=>b-a))out.push(rows[y].sort((a,b)=>a.x-b.x))}return out}
 function parseEkstre(pages){const R=ekRows(pages),cari=[],warn=[];let C=null,T=null,lastL=null,prevBal=null,inHdr=false,stop=false;
@@ -1557,7 +1567,7 @@ function parseEkstre(pages){const R=ekRows(pages),cari=[],warn=[];let C=null,T=n
     if(s0=='Tarih'){inHdr=false;continue}
     if(inHdr){if(x0<120&&!/:/.test(s0))C.name=(C.name+' '+r.filter(c=>c.x<360).map(c=>c.s).join(' ')).trim();continue}
     if(/^TÜR\s*:/.test(s0)){const cur=s0.replace(/^TÜR\s*:/,'').trim(),g=k=>ekNum((r.find(c=>c.s.startsWith(k))||{s:''}).s.replace(k,''));C.tots.push({cur,b:g('BORÇ:').v,a:g('ALACAK:').v,t:g('TOPLAM:').v,ttr:g('TOPLAM:').tr});lastL=null;continue}
-    if(/^\d\d\.\d\d\.\d{4}$/.test(s0)){const v=col(r,80,135)?.s||'',nx=R[i+1],vd=nx&&nx.length==1&&nx[0].x>=80&&nx[0].x<135&&/^\d$/.test(nx[0].s)?v+nx[0].s:v,B=r.filter(c=>c.x>=365&&c.x<432).reduce((a,c)=>!a||/[₺$€]/.test(c.s)?c:a,null),A=col(r,432,500),BL=col(r,500,700);
+    if(/^\d\d\.\d\d\.\d{4}$/.test(s0)){const v=col(r,80,135)?.s||'',nx=R[i+1],vd=nx&&nx.length==1&&nx[0].x>=80&&nx[0].x<135&&/^\d$/.test(nx[0].s)?v+nx[0].s:v,B=r.filter(c=>c.x>=365&&c.x<432).reduce((a,c)=>/[₺$€]/.test(c.s)||!a&&/[,…]/.test(c.s)?c:a,null),A=col(r,432,500),BL=col(r,500,700);
       const cur=/\$/.test((B?.s||'')+(A?.s||''))?'USD':/€/.test((B?.s||'')+(A?.s||''))?'EUR':'TRY',dsc=r.filter(c=>c.x>=190&&c.x<300).map(c=>c.s).join(' ').trim(),evr=r.filter(c=>c.x>=300&&c.x<380&&c!==B).map(c=>c.s).join(' ').trim();
       const ymd=d=>{const m=String(d).match(/^(\d\d)\.(\d\d)\.(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:''};
       T={date:ymd(s0),vade:ymd(vd)||ymd(s0),pay:col(r,130,190)?.s||'',desc:dsc,evr:evr=='0'?'':evr,cur,b:ekNum(B?.s),a:ekNum(A?.s),bal:ekNum(BL?.s),lines:[]};C.rows.push(T);lastL=null;continue}
@@ -1608,7 +1618,7 @@ function ekPlan(f,P,o){const t=today(),cBy={},pBy={},pCode={},out={cari:[],prods
     for(const r of tr){const B=r.b.v,A=r.a.v;if(!(B>0.005)&&!(A>0.005))continue;
       if(/devir bakiyesi/i.test(r.desc)){acil(r,B,'B','Devir bakiyesi');acil(r,A,'A','Devir bakiyesi');continue}
       if(r.lines.length){const kind=/^satış/i.test(r.desc)?'satis':/^alış/i.test(r.desc)?'alis':B>A+0.005?'satis':A>B+0.005?'alis':x.type=='tedarikci'?'alis':'satis',main=kind=='satis'?B:A,other=kind=='satis'?A:B;
-        const ls=r.lines.filter(l=>l.qty).map(l=>{const p=prod(l);usedP.add(p.id);if(kind=='satis'&&p.src=='eks'&&r.date>=(p._d||''))p.sale=+l.price||p.sale,p._d=r.date;return{pid:p.id,qty:+l.qty,price:+(l.total/l.qty).toFixed(4)}});out.n.lines+=ls.length;
+        const ls=r.lines.filter(l=>l.qty).map(l=>{const p=prod(l);usedP.add(p.id);if(kind=='satis'&&p.src=='eks'&&r.date>=(p._d||''))p.sale=+l.price||p.sale,p._d=r.date;return{pid:p.id,qty:+l.qty,price:+(l.total/l.qty).toFixed(8)}});out.n.lines+=ls.length;
         const lsum=ls.reduce((a,l)=>a+l.qty*l.price,0);
         add({...base(r),type:kind,cur:'TRY',rate:1,kdv:0,lines:ls,due:r.vade||r.date});
         const diff=main-lsum;if(Math.abs(diff)>0.01)acil(r,Math.abs(diff),(kind=='satis')==(diff>0)?'B':'A','Belge farkı');
@@ -2118,28 +2128,36 @@ function crCSV(det){if(det)return dl('ayrintili-cari-rapor-'+today()+'.csv',csvS
 /* yeni Bilsoft ekstresiyle güncelleme: yalnız fark işlenir */
 const egAmt=d=>LT(d.type)?crNet(d)*(+d.rate||1)*(1+(+d.kdv||0)/100):+d.amount||0;
 const egK=d=>[d.type,d.date,egAmt(d).toFixed(2),d.type=='acilis'?d.side:''].join('|');
+// Raporun kesin kapsadığı ilk tarih: devir satırları sayılmaz, onların tarihi raporun başlangıcını göstermez
+const egDev=r=>/devir bakiyesi/i.test(r.desc);
+const egBas=P=>P.cari.flatMap(c=>c.rows).filter(r=>r.date&&!/devir bakiyesi/i.test(r.desc)).reduce((a,r)=>!a||r.date<a?r.date:a,'');
+// Tutarı aynı iki belgenin satırları da aynı mı? Ürünler yalnızca ikisinin de kartı programda varsa karşılaştırılır (kartlar birleştirilmiş olabilir)
+function egAyni(f,a,b){const A=a.lines||[],B=[...(b.lines||[])];if(A.length!=B.length)return false;
+  return A.every(l=>{const i=B.findIndex(m=>Math.abs(l.qty-m.qty)<1e-6&&Math.abs(l.qty*l.price-m.qty*m.price)<=0.01+Math.abs(l.qty)*0.00005&&(l.pid==m.pid||!PROD(f,l.pid)||!PROD(f,m.pid)));if(i<0)return false;B.splice(i,1);return true})}
 function egPlan(f,P){const fc={...f,products:f.products.map(p=>({...p}))},pl=ekPlan(fc,P,{skipEx:false,accN:'__N',accK:'__K'});
-  const old={},yeni={},first={},late=[],bozuk=[],add=[],del=[],id={};let same=0,manual=0;
+  const old={},yeni={},first={},late=[],bozuk=[],add=[],del=[],id={},bas=egBas(P);let same=0,manual=0;
   for(const d of f.docs)if(d.cari)(old[d.cari]||(old[d.cari]=[])).push(d);for(const d of pl.docs)(yeni[d.cari]||(yeni[d.cari]=[])).push(d);
   [...f.cari,...pl.cari].forEach(x=>id[dupKey(x.name)]=x.id); // ekPlan ile aynı kural: aynı adda sonuncu kart
-  for(const c of P.cari){const i=id[dupKey(c.name)],ds=c.rows.map(r=>r.date).filter(Boolean).sort();if(i&&ds.length&&(!first[i]||ds[0]<first[i]))first[i]=ds[0]}
+  for(const c of P.cari){const i=id[dupKey(c.name)],ds=c.rows.map(r=>r.date).filter(Boolean).sort();if(i&&ds.length&&(!first[i]||ds[0]<first[i]))first[i]=bas&&bas<ds[0]&&!c.rows.some(egDev)?bas:ds[0]}
   const kot=new Set(pl.check.bad.map(n=>id[dupKey(n)]));
   for(const i in first){if(kot.has(i)){bozuk.push([...f.cari,...pl.cari].find(x=>x.id==i)?.name||'?');continue}const O=old[i]||[],E=O.filter(d=>d.src=='eks'),M=O.filter(d=>d.src!='eks');
     if(E.some(d=>d.date<first[i])){late.push(f.cari.find(x=>x.id==i)?.name||'?');continue}
     const pool={},mp={};E.forEach(d=>(pool[egK(d)]||(pool[egK(d)]=[])).push(d));M.forEach(d=>(mp[egK(d)]||(mp[egK(d)]=[])).push(d));
-    for(const d of yeni[i]||[]){const k=egK(d);if(pool[k]?.length){pool[k].shift();same++}else if(mp[k]?.length){mp[k].shift();manual++}else add.push(d)}
+    const kal=(yeni[i]||[]).filter(d=>{const L=pool[egK(d)]||[],j=L.findIndex(y=>egAyni(f,y,d));if(j<0)return true;L.splice(j,1);same++});
+    for(const d of kal){const k=egK(d);if(pool[k]?.length){del.push(pool[k].shift());add.push(d)}else if(mp[k]?.length){mp[k].shift();manual++}else add.push(d)}
     for(const k in pool)del.push(...pool[k])}
   const ps=new Set(add.flatMap(d=>(d.lines||[]).map(l=>l.pid)));
-  return{add,del,same,manual,late,bozuk,warn:P.warn,cari:pl.cari,prods:pl.prods.filter(p=>ps.has(p.id))}}
+  const cr=calc(f).cari,var_=new Set(P.cari.map(c=>dupKey(c.name))),yokP=f.cari.filter(x=>!var_.has(dupKey(x.name))&&(old[x.id]||[]).some(d=>d.src=='eks')&&Math.abs(cr[x.id]||0)>0.005).map(x=>({name:x.name,bal:cr[x.id]}));
+  return{add,del,same,manual,late,bozuk,yokP,warn:P.warn,cari:pl.cari,prods:pl.prods.filter(p=>ps.has(p.id))}}
 // Bilsoft toplamı ile programdaki bakiye
 function egCmp(f,P){const c=calc(f),by={},T={},bad=[],usd=[];let ok=0;f.cari.forEach(x=>(by[dupKey(x.name)]||(by[dupKey(x.name)]=[])).push(x));
-  for(const x of P.cari){const k=dupKey(x.name),o=T[k]||(T[k]={name:x.name,v:0,usd:0});for(const r of x.rows){const v=r.b.v-r.a.v;if(r.cur=='TRY')o.v+=v;else o.usd+=v}}
-  for(const k in T){const o=T[k],X=by[k]||[],v=X.reduce((a,x)=>a+(c.cari[x.id]||0),0),has=q=>X.some(x=>x.id==q);if(Math.abs(o.usd)>0.005)usd.push(o);
+  for(const x of P.cari){const k=dupKey(x.name),o=T[k]||(T[k]={name:x.name,v:0,usd:{}});for(const r of x.rows){const v=r.b.v-r.a.v;if(r.cur=='TRY')o.v+=v;else o.usd[r.cur]=(o.usd[r.cur]||0)+v}}
+  for(const k in T){const o=T[k],X=by[k]||[],v=X.reduce((a,x)=>a+(c.cari[x.id]||0),0),has=q=>X.some(x=>x.id==q);if(Object.values(o.usd).some(q=>Math.abs(q)>0.005))usd.push(o);
     if(Math.abs(v-o.v)<0.02)ok++;else bad.push({...o,bal:v,man:f.docs.filter(d=>d.src!='eks'&&has(d.cari)).length+(f.checks||[]).filter(q=>has(q.cari)).length,yok:!X.length})}
   return{f,P,ok,bad:bad.sort((a,b)=>Math.abs(b.bal-b.v)-Math.abs(a.bal-a.v)),usd}}
 // Tutmayan carinin farkını oluşturan hareketler. Yalnızca gösterir; eşleştirme egPlan ile aynı anahtarı (egK) kullanır. v: farka (program - Bilsoft) etkisi
 function egDet(R,b){const{f,P}=R,x=R.x||(R.x={c:calc(f),pl:ekPlan({...f,products:f.products.map(p=>({...p}))},P,{skipEx:false,accN:'__N',accK:'__K'})}),k=dupKey(b.name);
-  const ids=new Set([...f.cari,...x.pl.cari].filter(y=>dupKey(y.name)==k).map(y=>y.id)),rows=P.cari.filter(y=>dupKey(y.name)==k).flatMap(y=>y.rows),first=rows.map(r=>r.date).filter(Boolean).sort()[0]||'';
+  const ids=new Set([...f.cari,...x.pl.cari].filter(y=>dupKey(y.name)==k).map(y=>y.id)),rows=P.cari.filter(y=>dupKey(y.name)==k).flatMap(y=>y.rows),first=[rows.some(egDev)?'':egBas(P),...rows.map(r=>r.date)].filter(Boolean).sort()[0]||'';
   const ef=(d,v)=>DEB(d)?v:-v,sum=L=>L.reduce((a,d)=>a+d.v,0),it=(d,v)=>({date:d.date,ad:docLabel(d)+(d.cur&&d.cur!='TRY'?` · ${d.cur}, kur ${crQ(d.rate)}`:''),v});
   let B=x.pl.docs.filter(d=>ids.has(d.cari)),O=x.c.docs.filter(d=>ids.has(d.cari)&&(DEB(d)||CRE(d))),once=null;
   if(O.some(d=>d.src=='eks'&&d.date<first)){const dv=d=>d.lbl=='Devir bakiyesi',o=O.filter(d=>d.date<first).reduce((a,d)=>a+ef(d,d.gross||0),0),w=B.filter(dv).reduce((a,d)=>a+ef(d,egAmt(d)),0); // PDF önceki aktarımdan geç başlıyor: önceki dönem devirle toplu karşılaştırılır
@@ -2161,7 +2179,7 @@ function egDetHTML(R,b){const D=egDet(R,b),sat=(d,s)=>`<div class="egl"><span>${
 let egR=null;
 function egAc(i,el){const tr=el.closest('tr'),on=el.getAttribute('aria-expanded')=='true';el.setAttribute('aria-expanded',!on);if(on)tr.nextElementSibling.remove();else tr.insertAdjacentHTML('afterend',`<tr class="egr"><td colspan="5"><div class="egd">${egDetHTML(egR,egR.bad[i])}</div></td></tr>`)}
 const egTbl=R=>{egR=R;return R.bad.length?`<p class="sub">Farkı oluşturan hareketleri görmek için cari adına basın.</p><div class="tw egw">${tbl(['Cari','Bilsoft','Program','Fark','Olası neden'],R.bad.map((b,i)=>[`<button class="egb" aria-expanded="false" onclick="egAc(${i},this)">${esc(b.name)}</button>`,crS(b.v),crS(b.bal),money(b.bal-b.v,'TRY'),b.yok?'cari kartı yok':b.man?b.man+' kayıt programa elle girilmiş':'Bilsoft\'ta yeni ya da değişmiş hareket']))}</div>`:''};
-const egUsd=R=>R.usd.length?`<p class="o">Döviz hareketi olan cari: ${R.usd.map(o=>esc(o.name)+' ('+(+o.usd).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' döviz)').join(', ')}. Döviz tutarı TL bakiyesine katılmaz.</p>`:'';
+const egUsd=R=>R.usd.length?`<p class="o">Döviz hareketi olan cari: ${R.usd.map(o=>esc(o.name)+' ('+Object.entries(o.usd).map(([k,q])=>money(q,k)).join(', ')+')').join(', ')}. Döviz tutarı TL bakiyesine katılmaz.</p>`:'';
 async function egFile(file){if(!file)return;const m=$('#ekm'),fi=S.cur;m.textContent='PDF okunuyor…';
   try{const P=parseEkstre(await ekPdfPages(file,(p,n)=>{m.textContent=`PDF okunuyor… sayfa ${p} / ${n}`}));if(!P.cari.length)return m.textContent='Bu PDF\'te cari ekstresi bulunamadı.';if(S.cur!=fi)return;egP={P,f:fi};egShow()}catch(e){console.error(e);m.textContent='PDF okunamadı: '+(e?.message||e)}}
 function egShow(){const f=F(),p=egPlan(f,egP.P),R=egCmp(f,egP.P),n=p.add.length+p.del.length;
@@ -2169,6 +2187,7 @@ function egShow(){const f=F(),p=egPlan(f,egP.P),R=egCmp(f,egP.P),n=p.add.length+
   ${egTbl(R)}
   <p>Aynı olan ${p.same} harekete dokunulmaz.${p.manual?` ${p.manual} hareket programa elle girilmiş göründüğü için yeniden eklenmez.`:''}${p.cari.length||p.prods.length?` ${p.cari.length} yeni cari, ${p.prods.length} yeni ürün kartı açılır.`:''}${p.del.length?' Kaldırılacak olanlar, Bilsoft\'ta sonradan değiştirilmiş ya da silinmiş kayıtlardır.':''}</p>
   ${p.late.length?`<p class="r">${p.late.length} cari atlanacak: bu PDF, önceki aktarımdan daha geç bir tarihte başlıyor. Ekstreyi aynı başlangıç tarihinden alın. (${p.late.slice(0,4).map(esc).join(', ')})</p>`:''}
+  ${p.yokP.length?`<p class="o">${p.yokP.length} cari bu PDF'te yok ama önceki aktarımdan bakiyesi var. Hareketleri Bilsoft'ta silinmiş olabilir; PDF bütün carileri içeriyorsa kontrol edin. Bu kayıtlara dokunulmaz. (${p.yokP.slice(0,10).map(o=>esc(o.name)+': '+crS(o.bal)).join(', ')}${p.yokP.length>10?' …':''})</p>`:''}
   ${p.bozuk.length?`<p class="r">${p.bozuk.length} cari atlanacak: PDF'ten okunan hareketler Bilsoft'un kendi toplamını tutmuyor. (${p.bozuk.slice(0,4).map(esc).join(', ')})</p>`:''}
   ${p.warn.length?`<p class="r">${p.warn.length} tutar tam okunamadı: ${p.warn.slice(0,3).map(esc).join('; ')}</p>`:''}${egUsd(R)}
   <div class="f" style="margin-top:14px"><button onclick="close_()">Vazgeç</button>${n?'<button class="p" onclick="egApply()">Yedek al ve güncelle</button>':''}</div>`)}
@@ -2449,7 +2468,7 @@ function migFirms(){migFirms1();if((S.firmsV||0)>=2)return;
 function migFirms1(){if((S.firmsV||0)>=1)return;const L=Object.values(S.firms);for(const f of L)if(f.name=='Yasin LED')f.name='Yasin LED Aydınlatma';
   if(!L.some(f=>/önem|onem/i.test(f.name)))S.firms[uid()]=blank('Önem Lighting');S.firmsV=1;save()}
 /* tema: Corporate, Dark Pro, Emerald, Modern; "auto" cihaza göre Corporate/Dark Pro */
-const VER='2.3',THEMES=[['corp','Corporate','#123248','#1769a4'],['dark','Dark Pro','#0b1723','#56b1ec'],['green','Emerald','#143d32','#117a60'],['modern','Modern','#35374b','#6253c9']];
+const VER='2.4',THEMES=[['corp','Corporate','#123248','#1769a4'],['dark','Dark Pro','#0b1723','#56b1ec'],['green','Emerald','#143d32','#117a60'],['modern','Modern','#35374b','#6253c9']];
 const thNow=()=>{let t=S.theme||'auto';if(t=='light')t='corp';return t=='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'corp'):t};
 function themeApply(){const t=thNow();document.documentElement.dataset.theme=t;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMES.find(x=>x[0]==t)?.[2]||'#123248'}
 function setTheme(t){S.theme=t;if(t!='dark'&&t!='auto')S.lt=t;save();themeApply();render()}
@@ -2470,6 +2489,19 @@ const MENU=[
  ['Sistem',[['notif','Bildirimler','bell','AP',()=>tab=='page'&&pg=='notif',()=>{pg='notif';go('page')}],['upd','Güncelleme Merkezi','refresh','AP',()=>tab=='page'&&pg=='upd',()=>{pg='upd';go('page')}],
    ['ortak','Ortak veritabanı','sync','AP',()=>tab=='page'&&pg=='ortak',()=>{pg='ortak';go('page')}],['integ','Entegrasyonlar','plug','A',()=>tab=='page'&&pg=='integ',()=>{pg='integ';go('page')}],['users','Kullanıcılar','lock','Y',()=>tab=='users',()=>go('users')],['gecmis','İşlem geçmişi','list','Y',()=>tab=='page'&&pg=='gecmis',()=>{gcT='c';pg='gecmis';go('page')}],['set','Ayarlar','gear','A',()=>tab=='set',()=>go('set')]]]];
 const MI={};MENU.forEach(([,L])=>L.forEach(m=>MI[m[0]]=m));
+/* toplu menü: 45 seçenek 11 başlık altında; başlığa basınca altı açılır, aynı anda tek başlık açık kalır */
+const YMG=[['Genel Bakış','home',['home','yonet','ajanda','notif','asistan','ai']],['Sipariş ve teklif','order',['sipgir','siparis','teklif','irs']],['Satış ve alış','sale',['sat','qs','al','garanti']],
+ ['Cari hesaplar','users',['cari','carirap','yaslan']],['Stok ve depo','box',['stok','depo','sayim','stokplan','uretim','etiket']],['Fiyatlar','tax',['fiyat','flist','tedfiyat']],
+ ['Kasa ve banka','bank',['kasa','banka','cek','kredi','nakit']],['Gelir ve gider','wallet',['gid','igider','personel','har']],['E-Belge','einv',['ebelge']],['Raporlar','chart',['rapor','vergi','proje']],['Sistem','gear',['set','users','gecmis','ortak','integ','upd']]];
+const YML={home:'Özet',cari:'Cari listesi',stok:'Stok kartları',kasa:'Kasa ve hesaplar',gid:'Gelir ve gider kayıtları',rapor:'Genel raporlar'};
+let ymO=-1,ymL='',ymN=0;
+function ymA(m,k){const on=m[4]&&m[4]();return`<a class="${k}${on?' on':''}" onclick="mnu('${m[0]}')" title="${m[1]}"><i class="mi ${gk(m[2])}">${ic(m[2])}</i><span>${k=='sb'&&YML[m[0]]||m[1]}</span>${m[0]=='notif'&&ymN?`<em class="nb">${ymN}</em>`:m[6]?`<em>${m[6]}</em>`:''}</a>`}
+function ymHtml(){const G=YMG.map(([h,i,K])=>[h,i,K.map(k=>MI[k]).filter(m=>can(m[3]))]),all=G.flatMap(g=>g[2]);
+  const act=all.find(m=>m[4]&&m[4]()),k=act?act[0]:'';if(k!=ymL){ymL=k;if(k)ymO=G.findIndex(g=>g[2].includes(act))}
+  if(all.length<9)return all.map(m=>ymA(m,'')).join('');
+  return G.map(([h,i,V],n)=>{if(!V.length)return'';if(V.length==1)return ymA(V[0],'tek');const o=ymO==n,in_=V.includes(act),nb=!o&&ymN&&V.some(m=>m[0]=='notif');
+    return`<button type="button" class="ymh${in_?' in':''}" aria-expanded="${o}" onclick="ymT(${n})" title="${h}"><i class="mi ${gk(i)}">${ic(i)}</i><span>${h}</span>${nb?`<em class="nb">${ymN}</em>`:''}<b class="ymk">${ic('right')}</b></button>${o?`<div class="yms">${V.map(m=>ymA(m,'sb')).join('')}</div>`:''}`}).join('')}
+function ymT(n){ymO=ymO==n?-1:n;$('#yml').innerHTML=ymHtml();const b=$('#yml').querySelector(`[onclick="ymT(${n})"]`);if(b){b.focus({preventScroll:true});(b.nextElementSibling?.classList.contains('yms')?b.nextElementSibling:b).scrollIntoView({block:'nearest'})}}
 function mnu(k){const m=MI[k];if(!m)return;sideT(0);m[5]()}
 function go(t){tab=t;sideT(0);render()}
 function sideT(on){const s=$('#side');if(!s)return;const o=on==null?!s.classList.contains('open'):!!on;s.classList.toggle('open',o);$('#scrim').classList.toggle('open',o)}
@@ -2497,7 +2529,7 @@ function shell(f,c){topInit();
   const n=notifs(f,c).length,D=DEPS(f);
   $('#strip').innerHTML=`<label class="yrs">Dönem <select aria-label="Dönem" onchange="setYR(this.value)">${YRS().map(y=>`<option ${y==YR()?'selected':''}>${y}</option>`).join('')}</select></label><span>Depo: <b>${D.length>1?D.length+' depo':esc(D[0].name)}</b></span><span>${esc(me().name)}${me().name==ROLES[me().role]?'':' · '+ROLES[me().role]}</span><span class="st ${ES.on?'on':''}">${ES.on?'Ortak veritabanı açık':'Kayıtlar bu cihazda'}</span>`;
   $('#tbar').innerHTML=tbar();
-  $('#side').innerHTML=`<div class="brand2"><div class="mark">ATY</div><div class="bt"><b>ATY</b><small>AKILLI TİCARİ YÖNETİM</small></div></div>`+MENU.map(([h,L])=>{const V=L.filter(m=>can(m[3]));return V.length?(h?`<h6>${h}</h6>`:'')+V.map(m=>`<a class="${m[4]&&m[4]()?'on':''}" onclick="mnu('${m[0]}')" title="${m[1]}"><i class="mi ${gk(m[2])}">${ic(m[2])}</i><span>${m[1]}</span>${m[0]=='notif'&&n?`<em class="nb">${n}</em>`:m[6]?`<em>${m[6]}</em>`:''}</a>`).join(''):''}).join('')+
+  $('#side').innerHTML=`<div class="brand2"><div class="mark">ATY</div><div class="bt"><b>ATY</b><small>AKILLI TİCARİ YÖNETİM</small></div></div>`+`<div id="yml">${ymN=n,ymHtml()}</div>`+
    `<div class="mt dk"><a onclick="miniT()" title="Menüyü daralt / genişlet">${ic(S.mini?'right':'left')}<span>Menüyü daralt</span></a></div><div class="sidefoot"><strong>ATY Corporate</strong><br>v${VER}</div>`;
   const B=[['home','Özet','home'],['sipgir','Sipariş gir','mic'],...(can('A')?[]:[['siparis','Siparişler','order']]),['stok','Stok','box'],['cari','Cari','users'],['ebelge','E-Belge','einv']].filter(([k])=>can(MI[k][3]));
   $('#nav').innerHTML=B.map(([k,l,i])=>`<a class="${MI[k][4]()?'on':''}" onclick="mnu('${k}')"><i class="mi ${gk(i)}">${ic(i)}</i>${l}</a>`).join('')+`<a onclick="sideT(1)">${ic('grid')}Menü</a>`;
