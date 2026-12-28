@@ -1,16 +1,16 @@
 {
- "web": "2.3",
+ "web": "2.4",
  "date": "2026-12-28",
- "notes": "Banka ekstresini yükleyip programdaki kayıtlarla eşleştirme. Proje bazında kâr takibi, kredi ve taksit takibi. Mutabakat mektubu, cariler arası virman, alacak yaşlandırma. Sipariş önerisi, stok değeri, hareketsiz ürünler. Birden çok irsaliyeyi tek faturada toplama ve otomatik yedek.",
+ "notes": "Yan menü 11 başlık altında toplandı; seçenekler başlığa basınca açılır. Bilsoft \"Güncelle ve karşılaştır\": küsuratlı fiyat bakiyeyi kaydırmaz, euro okunur, ilk hareketi silinen cari güncellenir. PDF'te olmayan ama bakiyesi duran cari bildirilir.",
  "android": {
-  "code": 20300,
-  "name": "2.3",
-  "apk": "indir/TicariYonetim-2.3.apk",
-  "sha256": "7dea2d57dabe28cb07ceaeac6db5b91b2ae8ea9ea641d5477a2ffcc200001619"
+  "code": 20400,
+  "name": "2.4",
+  "apk": "indir/TicariYonetim-2.4.apk",
+  "sha256": "9875562d6271e42b4d74e4443be822a04ccada749340158f91dbd08dc7cdd036"
  },
  "files": {
-  "index.html": "c6aa6ea28b7d4afad10b15ae7ae12e1410a5ee41d92fe19cdc591ac911e9f50f",
-  "sw.js": "1ddc45f16732c5af0fd4a9887653b32102a8d5ab3ed717f0a8d0a7ff0f738edd",
+  "index.html": "f60e461f1716a3cd8b00a58fb09674c9c8247ad6fa39a02680e545f4b0437d8e",
+  "sw.js": "12a5d48b649e24afd7a05564254bcb8197aafadf6c1412547db713139fa8f37c",
   "manifest.webmanifest": "1c873efad62b31bcb4229d3bcf173ebd184468845865546d0a95e553a4c19df2",
   "icons/icon-192.png": "bcd8ee89bed5620e02da6c6f125115621f7922ee136688791407394015da0e16",
   "icons/icon-512.png": "d7e32f8206f24b58c5da72c46fcc5444a53774edf1e3d598e456b33dd4292384",
