@@ -55,6 +55,12 @@ describe('ekstre okuma', () => {
     assert.deepEqual(duz(P.warn), []);
   });
 
+  test('miktarda nokta ondalık ayırıcıdır', () => {
+    // Gerçek Bilsoft PDF'inde binlik ayırıcı yazılmıyor: 1.250 metre bir metre 25 santimdir.
+    const P = oku(ac(), tek(hareket('05.01.2026', 'Satış', {b: 125, urunler: [{...urun('ÖR-3', 'Deneme kablo', 1.25, 'Mt', 100), miktar: '1.250'}]})));
+    assert.equal(P.cari[0].rows[0].lines[0].qty, 1.25);
+  });
+
   test('her cari kendi hareketlerini ve toplamını alır', () => {
     const P = oku(ac(), [{ad: AD, hareketler: [satis('05.01.2026', 100)]}, {ad: AD2, hareketler: [satis('06.01.2026', 200), tahsilat('07.01.2026', 50)]}]);
     assert.deepEqual(duz(P.cari.map(c => [c.name, c.rows.length, c.tots[0].t])), [[AD, 1, 100], [AD2, 2, 150]]);
@@ -117,6 +123,22 @@ describe('Bilsoft karşılaştırması ekranı', () => {
     assert.ok(u.pencere().includes('1 hareket programa elle girilmiş'));
   });
 
+  test('daha geç başlayan PDF eski hareketleri kaldırmaz', async () => {
+    const u = await aktarilmis(ilk);
+    const k = await sec(u, tek(hareket('08.01.2026', 'Devir Bakiyesi', {b: 1000}), ilk[0].hareketler[1]));
+    assert.deepEqual([k['Eklenecek hareket'], k['Kaldırılacak eski hareket']], ['0', '0']);
+    assert.ok(u.pencere().includes('daha geç bir tarihte başlıyor'));
+  });
+
+  test('ürün kartları birleştirilince belge değişmiş sayılmaz', async () => {
+    const e = tek(satis('05.01.2026', 100), hareket('06.01.2026', 'Satış', {b: 60, urunler: [urun('', 'Deneme lamba beyaz', 1, 'Adet', 60)]}));
+    const u = await aktarilmis(e), f = u.firma(), [a, b] = f.products;
+    for (const d of f.docs) for (const l of d.lines || []) if (l.pid === b.id) l.pid = a.id;
+    f.products.splice(1, 1);
+    const k = await sec(u, e);
+    assert.deepEqual([k['Eklenecek hareket'], k['Kaldırılacak eski hareket']], ['0', '0']);
+  });
+
   test('okunan hareketler PDF toplamını tutmuyorsa cari atlanır', async () => {
     const u = ac(), k = await sec(u, [{ad: AD, toplam: 999, hareketler: [satis('05.01.2026', 1000)]}]);
     assert.equal(k['Eklenecek hareket'], '0');
@@ -128,9 +150,13 @@ describe('Bilsoft karşılaştırması ekranı', () => {
 // Hata index.html'de düzelince ilgili testteki todo kaldırılmalı.
 describe('bilinen hatalar', () => {
   test('ilk hareketi Bilsoft\'ta silinen cari de güncellenir', {todo: 'PDF daha geç başlıyor sanılıp cari atlanıyor'}, async () => {
-    const u = await aktarilmis(tek(satis('05.01.2026', 1000), satis('10.01.2026', 200)));
-    const k = await sec(u, tek(satis('10.01.2026', 200)));
+    // Öteki carinin 02.01 hareketi, PDF'in silinen hareketin tarihini kapsadığını gösterir.
+    const oteki = {ad: AD2, hareketler: [satis('02.01.2026', 70)]};
+    const u = await aktarilmis([...tek(satis('05.01.2026', 1000), satis('10.01.2026', 200)), oteki]);
+    const k = await sec(u, [...tek(satis('10.01.2026', 200)), oteki]);
     assert.equal(k['Kaldırılacak eski hareket'], '1');
+    u.egApply();
+    assert.ok(u.pencere().includes('2 carinin hepsinde bakiye Bilsoft ile aynı.'));
   });
 
   test('küsuratlı birim fiyat bakiyeyi kaydırmaz', {todo: 'fiyat 4 haneye yuvarlanıyor, küçük farklar birikiyor'}, async () => {
@@ -149,7 +175,7 @@ describe('bilinen hatalar', () => {
   test('tutarı aynı kalıp ürünü değişen belge yenilenir', {todo: 'yalnız tür, tarih ve tutar karşılaştırılıyor'}, async () => {
     const u = await aktarilmis(tek(satis('05.01.2026', 100)));
     const k = await sec(u, tek(hareket('05.01.2026', 'Satış', {b: 100, urunler: [urun('ÖR-3', 'Deneme kablo', 2, 'Metre', 50)]})));
-    assert.equal(k['Eklenecek hareket'], '1');
+    assert.deepEqual([k['Eklenecek hareket'], k['Kaldırılacak eski hareket']], ['1', '1']);
   });
 
   test('euro tutarı okunur', {todo: 'ekNum € işaretini temizlemiyor, tutar 0 oluyor'}, () => {
@@ -160,10 +186,5 @@ describe('bilinen hatalar', () => {
   test('borç sütunu boşsa evrak numarası borç sayılmaz', {todo: 'borç hücresi boşken evrak numarası borç oluyor'}, () => {
     const P = oku(ac(), tek(tahsilat('05.01.2026', 100, {evrak: '48213', bYazi: '', yer: {evrak: 368}})));
     assert.equal(P.cari[0].rows[0].b.v, 0);
-  });
-
-  test('"1.000" yazılan miktar bin okunur', {todo: 'virgülsüz noktalı sayı 1 okunuyor'}, () => {
-    const P = oku(ac(), tek(hareket('05.01.2026', 'Satış', {b: 2000, urunler: [{...urun('ÖR-1', 'Deneme vida', 1000, 'Adet', 2), miktar: '1.000'}]})));
-    assert.equal(P.cari[0].rows[0].lines[0].qty, 1000);
   });
 });
