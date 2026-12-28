@@ -1,16 +1,16 @@
 {
- "web": "2.2",
- "date": "2026-12-27",
- "notes": "Yeni ana ekran: grafikler, hızlı sorgu ve döviz kurları. Bilgisayarda renkli araç çubuğu ve F1–F12 tuşları. F5 artık yenilemez, Ctrl+R yeniler. Ayrıntılı cari rapor; ekstrede ürün satırları. Bilsoft ekstresinde \"Güncelle ve karşılaştır\".",
+ "web": "2.3",
+ "date": "2026-12-28",
+ "notes": "Banka ekstresini yükleyip programdaki kayıtlarla eşleştirme. Proje bazında kâr takibi, kredi ve taksit takibi. Mutabakat mektubu, cariler arası virman, alacak yaşlandırma. Sipariş önerisi, stok değeri, hareketsiz ürünler. Birden çok irsaliyeyi tek faturada toplama ve otomatik yedek.",
  "android": {
-  "code": 20200,
-  "name": "2.2",
-  "apk": "indir/TicariYonetim-2.2.apk",
-  "sha256": "f187bca6d2bcb36a1c6e56119fbe134172199968d5e763817f35283a70ef245c"
+  "code": 20300,
+  "name": "2.3",
+  "apk": "indir/TicariYonetim-2.3.apk",
+  "sha256": "7dea2d57dabe28cb07ceaeac6db5b91b2ae8ea9ea641d5477a2ffcc200001619"
  },
  "files": {
-  "index.html": "af0fe2b27e6eb46e0465123f63932c553bdb7bf3d4c74bd3e994e89298d10c89",
-  "sw.js": "d87685ce4d859e98e5e588c0f5f696e7c10be21c3e133f2e3da5f1018c518309",
+  "index.html": "c6aa6ea28b7d4afad10b15ae7ae12e1410a5ee41d92fe19cdc591ac911e9f50f",
+  "sw.js": "1ddc45f16732c5af0fd4a9887653b32102a8d5ab3ed717f0a8d0a7ff0f738edd",
   "manifest.webmanifest": "1c873efad62b31bcb4229d3bcf173ebd184468845865546d0a95e553a4c19df2",
   "icons/icon-192.png": "bcd8ee89bed5620e02da6c6f125115621f7922ee136688791407394015da0e16",
   "icons/icon-512.png": "d7e32f8206f24b58c5da72c46fcc5444a53774edf1e3d598e456b33dd4292384",
