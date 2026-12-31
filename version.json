@@ -1,16 +1,16 @@
 {
- "web": "2.4",
- "date": "2026-12-28",
- "notes": "Yan menü 11 başlık altında toplandı; seçenekler başlığa basınca açılır. Bilsoft \"Güncelle ve karşılaştır\": küsuratlı fiyat bakiyeyi kaydırmaz, euro okunur, ilk hareketi silinen cari güncellenir. PDF'te olmayan ama bakiyesi duran cari bildirilir.",
+ "web": "2.6",
+ "date": "2026-12-31",
+ "notes": "KDV raporu yenilendi: yıl ve ay seçimi, oranlara göre ayrım, belge belge liste, PDF, Excel (CSV) ve WhatsApp özeti. KDV hesabı düzeltildi: devreden KDV yıl değişince sıfırlanmaz, elle de girilebilir; alışta tevkif edilen KDV (2 No.lu beyanname) ayrı gösterilir ve devreden KDV'den düşülmez. Uyumsoft: bilgisayardaki programdan gelen ve giden fatura listesi okunabilir.",
  "android": {
-  "code": 20400,
-  "name": "2.4",
-  "apk": "indir/TicariYonetim-2.4.apk",
-  "sha256": "9875562d6271e42b4d74e4443be822a04ccada749340158f91dbd08dc7cdd036"
+  "code": 20600,
+  "name": "2.6",
+  "apk": "indir/TicariYonetim-2.6.apk",
+  "sha256": "3808f23afa4df1bdc0f614bdf6658b2645b4b43e2e9864fbc7fad259bf2345c3"
  },
  "files": {
-  "index.html": "f60e461f1716a3cd8b00a58fb09674c9c8247ad6fa39a02680e545f4b0437d8e",
-  "sw.js": "12a5d48b649e24afd7a05564254bcb8197aafadf6c1412547db713139fa8f37c",
+  "index.html": "1f169d255f20dcd4f39eea394690090281cbc1dfa24567508e90aebecc2d07c3",
+  "sw.js": "dd6a7f225fa4c036b83fedb127dba192eb5eb0ebaa7175c480190dec74edd76e",
   "manifest.webmanifest": "1c873efad62b31bcb4229d3bcf173ebd184468845865546d0a95e553a4c19df2",
   "icons/icon-192.png": "bcd8ee89bed5620e02da6c6f125115621f7922ee136688791407394015da0e16",
   "icons/icon-512.png": "d7e32f8206f24b58c5da72c46fcc5444a53774edf1e3d598e456b33dd4292384",
